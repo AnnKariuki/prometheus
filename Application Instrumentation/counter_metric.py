@@ -9,7 +9,7 @@ class HandleRequests(http.server.BaseHTTPRequestHandler):
         # REQUEST_COUNT.inc()
         REQUEST_COUNT.labels(
             method="GET",
-            endpoint=self.endpoint
+            endpoint=self.path
         ).inc()
         # metrics will look like
         # http_requests_total{method="GET",endpoint="/users"} 10
