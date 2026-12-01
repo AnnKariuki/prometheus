@@ -6,8 +6,9 @@ REQUEST_IN_PROGRESS = Gauge('requests_inprogress', "Number of Live Request on Ap
 REQUEST_LAST_EXECUTED = Gauge("request_last_served", "Time the application was last served")
 class HandleRequests(http.server.BaseHTTPRequestHandler):
 
+    @REQUEST_IN_PROGRESS.track_inprogress()
     def do_GET(self):
-        REQUEST_IN_PROGRESS.inc()
+        # REQUEST_IN_PROGRESS.inc()
         time.sleep(5)
         self.send_response(200)
         self.send_header("Content-type", "text/html")
@@ -16,7 +17,7 @@ class HandleRequests(http.server.BaseHTTPRequestHandler):
         self.wfile.close
         # time we served the last request
         REQUEST_LAST_EXECUTED.set(time.time())
-        REQUEST_IN_PROGRESS.dec()
+        # REQUEST_IN_PROGRESS.dec()
 
 if __name__ == "__main__":
     start_http_server(5001)
