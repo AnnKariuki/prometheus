@@ -1,12 +1,20 @@
 import http.server
 from prometheus_client import start_http_server, Counter
 
-REQUEST_COUNT = Counter("app_request_counts", "Total HTTP Request Count")
+REQUEST_COUNT = Counter("app_request_counts", "Total HTTP Request Count", ['method', 'endpoint'])
 
 class HandleRequests(http.server.BaseHTTPRequestHandler):
 
     def do_GET(self):
-        REQUEST_COUNT.inc()
+        # REQUEST_COUNT.inc()
+        REQUEST_COUNT.labels(
+            method="GET",
+            endpoint=self.path
+        ).inc()
+        # metrics will look like
+        # http_requests_total{method="GET",endpoint="/users"} 10
+        # http_requests_total{method="POST",endpoint="/users"} 5
+        # http_requests_total{method="GET",endpoint="/products"} 8
         self.send_response(200)
         self.send_header("Content-type", "text/html")
         self.end_headers()
