@@ -18,4 +18,6 @@ groups:
   - name: node_alert
     rules: 
     - alert: node_exporter_status
-      expr: up{job="node_exporter"} == 0
+      expr: up{job="node_exporter"} == 0 # evaluation of expression every 15 seconds(in prometheur.yml) until this 2 minutes is up before firing. the alert will be in pending 
+      # state for those 2 minutes. This is to help with avoiding false alerts cause what if there is connectivity issues causing server to be down for a bit but it recovers
+      for: 2m
