@@ -48,6 +48,10 @@ scrape_configs:
       # need to mention prometheus port cause that is where we expose our metrics not the application server port 5000
       - targets: ["localhost:5001"]
 
+  - job_name: "go_app"
+    static_configs:
+      - targets: ["206.189.175.149:8000"]
+
   - job_name: 'prometheus-website'
     static_configs:
     - targets:
